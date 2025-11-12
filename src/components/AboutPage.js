@@ -14,7 +14,7 @@ export default function Home() {
             I am a passionate web developer and designer currently pursuing Software Engineering at FAST-NUCES, with a flair for crafting creative, responsive, and immersive digital experiences. Skilled in a wide range of technologies, I merge technical precision with a keen design eye. I enjoy translating ideas into interactive, user-friendly frontends that leave a lasting impression. 
           </p> 
             <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-            Currently interning at Pursue Today, I continue to grow through hands-on experience and collaboration, building projects that balance practicality with creativity. Outside of code, I channel my imagination into painting, sketching, and reading, often writing in my free time, hobbies that keep my storytelling and design instincts sharp. My vision is to specialize in UI/UX design and animation, crafting digital experiences that are as intuitive as they are beautiful.
+            I have recently interned at Pursue Today, I continue to grow through hands-on experience and collaboration, building projects that balance practicality with creativity. Outside of code, I channel my imagination into painting, sketching, and reading, often writing in my free time, hobbies that keep my storytelling and design instincts sharp. My vision is to specialize in UI/UX design and animation, crafting digital experiences that are as intuitive as they are beautiful.
           </p>
         </div>
 
