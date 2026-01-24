@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import image from "next/image"
 export default function DigitalArtPage() {
   const artworks = [
     {
