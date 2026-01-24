@@ -25,7 +25,7 @@ export default function ContactPage() {
         Accept: "application/json",
       },
       body: JSON.stringify({
-        access_key: "YOUR_ACCESS_KEY_HERE", // PASTE YOUR KEY HERE
+        access_key: "3aa7a924-274a-40a3-8517-1cbfcf384f87", // PASTE YOUR KEY HERE
         name: formData.name,
         email: formData.email,
         message: formData.message,
