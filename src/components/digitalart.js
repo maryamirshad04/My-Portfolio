@@ -7,43 +7,43 @@ export default function DigitalArtPage() {
       id: 1,
       title: "Abstract Portrait",
       description: "A digital illustration exploring color, emotion, and form.",
-      image: "/image1.jpg"
+      image: "/image1.jpeg"
     },
     {
       id: 2,
       title: "Concept Landscape",
       description: "A concept environment designed for mood and storytelling.",
-      image: "/image2.jpg"
+      image: "/image2.jpeg"
     },
     {
       id: 3,
       title: "Urban Dreams",
       description: "Futuristic cityscape with neon aesthetics.",
-      image: "/image3.jpg"
+      image: "/image3.jpeg"
     },
     {
       id: 4,
       title: "Nature's Geometry",
       description: "Organic forms meeting geometric patterns.",
-      image: "/image4.jpg"
+      image: "/image4.jpeg"
     },
     {
       id: 5,
       title: "Digital Surrealism",
       description: "Exploring the boundaries of reality and imagination.",
-      image: "/image5.jpg"
+      image: "/image5.jpeg"
     },
     {
       id: 6,
       title: "Cosmic Vision",
       description: "Abstract space-inspired visual journey.",
-      image: "/image6.jpg"
+      image: "/image6.jpeg"
     },
     {
       id: 7,
       title: "Minimalist Study",
       description: "Simplicity and negative space in harmony.",
-      image: "/image7.jpg"
+      image: "/image7.jpeg"
     }
   ];
 
