@@ -17,17 +17,29 @@ export default function ContactPage() {
     e.preventDefault();
     setStatus('Sending...');
 
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData)
+    // Web3Forms integration
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: "YOUR_ACCESS_KEY_HERE", // PASTE YOUR KEY HERE
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+      }),
     });
 
-    if (res.ok) {
-      setStatus('Message sent!');
+    const result = await response.json();
+
+    if (result.success) {
+      setStatus('Message sent successfully!');
       setFormData({ name: '', email: '', message: '' });
     } else {
-      setStatus('Failed to send message');
+      console.log(result);
+      setStatus('Failed to send message. Please try again.');
     }
   };
 
@@ -57,33 +69,58 @@ export default function ContactPage() {
             <label htmlFor="name" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
               Name
             </label>
-            <input type="text" id="name" value={formData.name} onChange={handleChange} required
-              className="block w-full p-3 text-sm text-gray-900 bg-gray-50 rounded-lg border dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+            <input 
+              type="text" 
+              id="name" 
+              value={formData.name} 
+              onChange={handleChange} 
+              required
+              className="block w-full p-3 text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" 
+            />
           </div>
 
           <div>
             <label htmlFor="email" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
               Email
             </label>
-            <input type="email" id="email" value={formData.email} onChange={handleChange} required
-              className="block w-full p-3 text-sm text-gray-900 bg-gray-50 rounded-lg border dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+            <input 
+              type="email" 
+              id="email" 
+              value={formData.email} 
+              onChange={handleChange} 
+              required
+              className="block w-full p-3 text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" 
+            />
           </div>
 
           <div>
             <label htmlFor="message" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">
               Your Message
             </label>
-            <textarea id="message" rows="4" value={formData.message} onChange={handleChange} required
-              className="block w-full p-3 text-sm text-gray-900 bg-gray-50 rounded-lg border dark:bg-gray-700 dark:border-gray-600 dark:text-white" />
+            <textarea 
+              id="message" 
+              rows="4" 
+              value={formData.message} 
+              onChange={handleChange} 
+              required
+              className="block w-full p-3 text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white" 
+            />
           </div>
 
           <div className="text-center">
-            <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg">
+            <button 
+              type="submit" 
+              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-colors"
+            >
               Send Message
             </button>
           </div>
 
-          {status && <p className="text-center mt-4 text-sm">{status}</p>}
+          {status && (
+            <p className={`text-center mt-4 text-sm font-medium ${status.includes('successfully') ? 'text-green-600' : 'text-red-500'}`}>
+              {status}
+            </p>
+          )}
         </form>
       </div>
     </section>
