@@ -60,7 +60,7 @@ export default function DigitalArtPage() {
       </div>
 
       <div className="relative mt-10">
-        <div className="flex overflow-x-auto gap-6 px-4 sm:px-6 lg:px-8 pb-6 scrollbar-hide snap-x snap-mandatory">
+        <div className="flex overflow-x-auto gap-6 px-4 sm:px-6 lg:px-8 pb-6 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {artworks.map((artwork) => (
             <div
               key={artwork.id}
@@ -87,16 +87,6 @@ export default function DigitalArtPage() {
           ))}
         </div>
       </div>
-
-      <style jsx>{`
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}</style>
     </section>
   );
 }
