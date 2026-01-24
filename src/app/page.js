@@ -2,6 +2,7 @@ import Link from "next/link";
 import image from "next/image"
 import AboutPage from "../components/AboutPage"
 import ProjectPage from "../components/ProjectPage"
+import DigitalArtPage from "../components/digitalart"
 import SkillPage from "../components/SkillPage"
 import ContactPage from "../components/ContactPage"
 
@@ -38,6 +39,7 @@ export default function Home() {
     </section>
     <AboutPage />
     <ProjectPage />
+    <DigitalArtPage/>
     <SkillPage />
     <ContactPage />
     </>

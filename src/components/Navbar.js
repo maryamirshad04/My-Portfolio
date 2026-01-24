@@ -61,6 +61,12 @@ export default function Navbar() {
             </li>
 
             <li>
+            <a href="#project" className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white">
+                DigitalArt
+            </a>
+            </li>
+
+            <li>
               <a href="#skills" className="block py-2 px-3 text-gray-900 hover:bg-gray-100 
                 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white">
                 Skills
