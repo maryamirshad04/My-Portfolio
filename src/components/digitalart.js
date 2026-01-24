@@ -17,14 +17,14 @@ export default function DigitalArtPage() {
     },
     {
       id: 3,
-      title: "Urban Dreams",
-      description: "Futuristic cityscape with neon aesthetics.",
+      title: "Dark Academia",
+      description: "Digital art with dark academia flair.",
       image: "/image3.jpeg"
     },
     {
       id: 4,
-      title: "Nature's Geometry",
-      description: "Organic forms meeting geometric patterns.",
+      title: "Village Train",
+      description: "Playing with colors and nostalgia of childhood trains.",
       image: "/image4.jpeg"
     },
     {
@@ -35,8 +35,8 @@ export default function DigitalArtPage() {
     },
     {
       id: 6,
-      title: "Cosmic Vision",
-      description: "Abstract space-inspired visual journey.",
+      title: "Urban Dreams",
+      description: "Futuristic cityscape with neon aesthetics.",
       image: "/image6.jpeg"
     },
     {
