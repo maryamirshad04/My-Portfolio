@@ -1,15 +1,20 @@
 import Link from "next/link";
 import image from "next/image"
 import AboutPage from "../components/AboutPage"
+import VisualDemo from '@/components/visualdemo';
 import ProjectPage from "../components/ProjectPage"
 import DigitalArtPage from "../components/digitalart"
 import SkillPage from "../components/SkillPage"
 import ContactPage from "../components/ContactPage"
+import Navbar from "@/components/Navbar";
 
 export default function Home() {
   return (
     <>
-    <section className="flex flex-col md:flex-row justify-between items-center min-h-screen bg-gray-50 dark:bg-gray-900">
+    <Navbar />
+    
+    {/* Home Section */}
+    <section id="home" className="flex flex-col md:flex-row justify-between items-center min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="flex justify-center items-center w-full md:w-1/2 p-8">
         <img
           className="w-full md:max-w-lg h-auto transition-all duration-300 rounded-lg cursor-pointer filter grayscale hover:grayscale-0"
@@ -30,18 +35,43 @@ export default function Home() {
         </p>
 
         <a
-          href="#project"
+          href="#projects"
           className="mt-8 px-6 py-3 bg-gray-900 text-white text-lg font-medium rounded-sm hover:bg-gray-700 transition"
         >
           View My Work
         </a>
       </div>
     </section>
-    <AboutPage />
-    <ProjectPage />
-    <DigitalArtPage/>
-    <SkillPage />
-    <ContactPage />
+    
+    {/* About Section */}
+    <section id="about">
+      <AboutPage />
+    </section>
+    
+    {/* Illustrations Section */}
+    <section id="illustrations">
+      <VisualDemo />
+    </section>
+    
+    {/* Projects Section */}
+    <section id="projects">
+      <ProjectPage />
+    </section>
+    
+    {/* Digital Art Section */}
+    <section id="digitalart">
+      <DigitalArtPage />
+    </section>
+    
+    {/* Skills Section */}
+    <section id="skills">
+      <SkillPage />
+    </section>
+    
+    {/* Contact Section */}
+    <section id="contact">
+      <ContactPage />
+    </section>
     </>
   );
 }

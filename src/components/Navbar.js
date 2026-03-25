@@ -1,11 +1,20 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
+  const handleNavClick = (sectionId) => {
+    setIsOpen(false);
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <nav className="border-gray-200 bg-gray-50 dark:bg-gray-800 dark:border-gray-700">
+    <nav className="border-gray-200 bg-gray-50 dark:bg-gray-800 dark:border-gray-700 sticky top-0 z-50">
       <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
 
         <Link href="/" className="flex items-center space-x-3 rtl:space-x-reverse">
@@ -44,46 +53,66 @@ export default function Navbar() {
           <ul className="flex flex-col font-medium mt-4 rounded-lg bg-gray-50 dark:bg-gray-800 
           dark:border-gray-700 md:flex-row md:space-x-8 md:mt-0 md:border-0 md:bg-transparent dark:md:bg-transparent">
             <li>
-              <Link href="/" className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white">
-              Home
-              </Link>
+              <button
+                onClick={() => handleNavClick("home")}
+                className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white w-full text-left"
+              >
+                Home
+              </button>
             </li>
+            
             <li>
-            <a href="#about" className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white">
-              About
-            </a>
+              <button
+                onClick={() => handleNavClick("about")}
+                className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white w-full text-left"
+              >
+                About
+              </button>
             </li>
 
             <li>
-            <a href="#project" className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white">
+              <button
+                onClick={() => handleNavClick("illustrations")}
+                className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white w-full text-left"
+              >
+                Illustrations
+              </button>
+            </li>
+
+            <li>
+              <button
+                onClick={() => handleNavClick("projects")}
+                className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white w-full text-left"
+              >
                 Projects
-            </a>
+              </button>
             </li>
 
             <li>
-            <a href="#project" className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white">
-                DigitalArt
-            </a>
+              <button
+                onClick={() => handleNavClick("digitalart")}
+                className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white w-full text-left"
+              >
+                Digital Art
+              </button>
             </li>
 
             <li>
-              <a href="#skills" className="block py-2 px-3 text-gray-900 hover:bg-gray-100 
-                dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white">
+              <button
+                onClick={() => handleNavClick("skills")}
+                className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white w-full text-left"
+              >
                 Skills
-              </a>
-            </li>
-            <li>
-            <Link href="/blog" className="block py-2 px-3 text-gray-900 hover:bg-gray-100 
-                dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white">
-            Blog
-            </Link>
+              </button>
             </li>
 
             <li>
-              <a href="#contact" className="block py-2 px-3 text-gray-900 hover:bg-gray-100 
-                dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white">
+              <button
+                onClick={() => handleNavClick("contact")}
+                className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white w-full text-left"
+              >
                 Contact
-              </a>
+              </button>
             </li>
           </ul>
         </div>

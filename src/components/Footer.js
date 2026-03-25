@@ -1,6 +1,14 @@
+"use client";
 import Link from "next/link";
 
 export default function Footer() {
+  const handleNavClick = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <footer className="bg-white dark:bg-gray-900">
       <div className="mx-auto w-full max-w-screen-xl p-4 py-6 lg:py-8">
@@ -21,19 +29,60 @@ export default function Footer() {
               </h2>
               <ul className="text-gray-500 dark:text-gray-400 font-medium">
                 <li className="mb-4">
-                  <a href="#about" className="hover:underline">About</a>
+                  <button 
+                    onClick={() => handleNavClick("home")}
+                    className="hover:underline cursor-pointer"
+                  >
+                    Home
+                  </button>
                 </li>
                 <li className="mb-4">
-                  <a href="#project" className="hover:underline">Projects</a>
+                  <button 
+                    onClick={() => handleNavClick("about")}
+                    className="hover:underline cursor-pointer"
+                  >
+                    About
+                  </button>
                 </li>
                 <li className="mb-4">
-                  <a href="#skills" className="hover:underline">Skills</a>
+                  <button 
+                    onClick={() => handleNavClick("illustrations")}
+                    className="hover:underline cursor-pointer"
+                  >
+                    Illustrations
+                  </button>
                 </li>
                 <li className="mb-4">
-                  <Link href="/blog" className="hover:underline">Blog</Link>
+                  <button 
+                    onClick={() => handleNavClick("projects")}
+                    className="hover:underline cursor-pointer"
+                  >
+                    Projects
+                  </button>
+                </li>
+                <li className="mb-4">
+                  <button 
+                    onClick={() => handleNavClick("digitalart")}
+                    className="hover:underline cursor-pointer"
+                  >
+                    Digital Art
+                  </button>
+                </li>
+                <li className="mb-4">
+                  <button 
+                    onClick={() => handleNavClick("skills")}
+                    className="hover:underline cursor-pointer"
+                  >
+                    Skills
+                  </button>
                 </li>
                 <li>
-                  <a href="#contact" className="hover:underline">Contact</a>
+                  <button 
+                    onClick={() => handleNavClick("contact")}
+                    className="hover:underline cursor-pointer"
+                  >
+                    Contact
+                  </button>
                 </li>
               </ul>
             </div>
@@ -96,7 +145,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/maryam-irshad-a72333374?"
+              href="https://www.linkedin.com/in/maryam-irshad-a72333374/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-500 hover:text-gray-900 dark:hover:text-white ms-5"
