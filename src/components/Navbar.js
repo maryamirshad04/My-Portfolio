@@ -90,6 +90,15 @@ export default function Navbar() {
 
             <li>
               <button
+                onClick={() => handleNavClick("webdesign")}
+                className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white w-full text-left"
+              >
+                WebDesign
+              </button>
+            </li>
+
+            <li>
+              <button
                 onClick={() => handleNavClick("digitalart")}
                 className="block py-2 px-3 text-gray-900 hover:bg-gray-100 dark:text-gray-400 md:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white w-full text-left"
               >

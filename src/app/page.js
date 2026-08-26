@@ -7,6 +7,7 @@ import DigitalArtPage from "../components/digitalart"
 import SkillPage from "../components/SkillPage"
 import ContactPage from "../components/ContactPage"
 import Navbar from "@/components/Navbar";
+import WebDesignPage from "@/components/WebDesignPage";
 
 export default function Home() {
   return (
@@ -56,6 +57,10 @@ export default function Home() {
     {/* Projects Section */}
     <section id="projects">
       <ProjectPage />
+    </section>
+
+    <section id="webdesign">
+        <WebDesignPage />
     </section>
     
     {/* Digital Art Section */}
