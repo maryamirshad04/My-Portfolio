@@ -1,14 +1,14 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import Image from "next/image";
 
-// Example project data – replace image paths with your own
 const projects = [
   {
     id: 1,
     title: "EnvGuard",
-    description: "A zero-knowledge platform for securely storing and sharing environment variables with your team.",
+    description:
+      "A zero-knowledge platform for securely storing and sharing environment variables with your team.",
     images: [
       "/images/webdesign/EnvGuard/landing.png",
       "/images/webdesign/EnvGuard/landing1.png",
@@ -31,9 +31,10 @@ const projects = [
   {
     id: 2,
     title: "Hypewall",
-    description: "HypeWall is a free, aesthetic, customizable canvas to appreciate people with style, not templates.",
+    description:
+      "HypeWall is a free, aesthetic, customizable canvas to appreciate people with style, not templates.",
     images: [
-      "/images/webdesign/Hypewall/landing.png",
+      "/images/webdesign/Hypewall/cover.png",
       "/images/webdesign/Hypewall/menu.png",
       "/images/webdesign/Hypewall/dropdown.png",
       "/images/webdesign/Hypewall/Board.png",
@@ -48,7 +49,8 @@ const projects = [
   {
     id: 3,
     title: "EventEase",
-    description: "A modern event management platform engineered for clarity, scalability, and seamless user experience.",
+    description:
+      "A modern event management platform engineered for clarity, scalability, and seamless user experience.",
     images: [
       "/images/webdesign/EventEase/landing.png",
       "/images/webdesign/EventEase/landing2.png",
@@ -59,44 +61,50 @@ const projects = [
       "/images/webdesign/EventEase/vendor.png",
     ],
   },
-  // Add more projects as needed
 ];
 
 export default function WebDesignPage() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [imageErrors, setImageErrors] = useState({});
 
-  // Open modal for a project
-  const openModal = (project) => {
+  // Memoize projects to prevent re-creation
+  const memoizedProjects = useMemo(() => projects, []);
+
+  const openModal = useCallback((project) => {
     setSelectedProject(project);
     setCurrentIndex(0);
-    document.body.style.overflow = "hidden"; // prevent scroll
-  };
+    document.body.style.overflow = "hidden";
+  }, []);
 
-  // Close modal
-  const closeModal = () => {
+  const closeModal = useCallback(() => {
     setSelectedProject(null);
     document.body.style.overflow = "auto";
-  };
+  }, []);
 
-  // Navigate images
-  const prevImage = (e) => {
-    e.stopPropagation();
-    if (selectedProject) {
-      setCurrentIndex((prev) =>
-        prev === 0 ? selectedProject.images.length - 1 : prev - 1
-      );
-    }
-  };
+  const prevImage = useCallback(
+    (e) => {
+      e.stopPropagation();
+      if (selectedProject) {
+        setCurrentIndex((prev) =>
+          prev === 0 ? selectedProject.images.length - 1 : prev - 1
+        );
+      }
+    },
+    [selectedProject]
+  );
 
-  const nextImage = (e) => {
-    e.stopPropagation();
-    if (selectedProject) {
-      setCurrentIndex((prev) =>
-        prev === selectedProject.images.length - 1 ? 0 : prev + 1
-      );
-    }
-  };
+  const nextImage = useCallback(
+    (e) => {
+      e.stopPropagation();
+      if (selectedProject) {
+        setCurrentIndex((prev) =>
+          prev === selectedProject.images.length - 1 ? 0 : prev + 1
+        );
+      }
+    },
+    [selectedProject]
+  );
 
   // Keyboard navigation
   useEffect(() => {
@@ -108,7 +116,25 @@ export default function WebDesignPage() {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedProject, currentIndex]);
+  }, [selectedProject, closeModal, prevImage, nextImage]);
+
+  // Handle image errors – mark the image as failed so we can unoptimize it
+  const handleImageError = useCallback((projectId, imageIndex) => {
+    setImageErrors((prev) => ({
+      ...prev,
+      [`${projectId}-${imageIndex}`]: true,
+    }));
+  }, []);
+
+  // Helper to get the correct image URL with fallback
+  const getImageSrc = useCallback((project, index) => {
+    const key = `${project.id}-${index}`;
+    // If error occurred, use the raw URL bypassing Next.js optimization
+    if (imageErrors[key]) {
+      return project.images[index];
+    }
+    return project.images[index];
+  }, [imageErrors]);
 
   return (
     <section
@@ -127,7 +153,7 @@ export default function WebDesignPage() {
 
       {/* Grid of project thumbnails */}
       <div className="grid gap-8 md:grid-cols-3">
-        {projects.map((project) => (
+        {memoizedProjects.map((project) => (
           <div
             key={project.id}
             className="group relative bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden cursor-pointer transform transition duration-300 hover:scale-105"
@@ -138,7 +164,13 @@ export default function WebDesignPage() {
                 src={project.images[0]}
                 alt={project.title}
                 fill
+                sizes="(max-width: 768px) 100vw, 33vw"
                 className="object-cover"
+                quality={85}
+                onError={() => handleImageError(project.id, 0)}
+                unoptimized={
+                  imageErrors[`${project.id}-0`] === true
+                }
               />
             </div>
             <div className="p-4">
@@ -165,12 +197,13 @@ export default function WebDesignPage() {
         >
           <div
             className="relative max-w-4xl w-full bg-white dark:bg-gray-800 rounded-lg shadow-2xl overflow-hidden transform transition-all duration-300 scale-100"
-            onClick={(e) => e.stopPropagation()} // prevent closing when clicking inside
+            onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
             <button
               onClick={closeModal}
               className="absolute top-2 right-2 z-10 text-white bg-black bg-opacity-50 rounded-full p-2 hover:bg-opacity-75 transition"
+              aria-label="Close modal"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -191,19 +224,28 @@ export default function WebDesignPage() {
             {/* Image display */}
             <div className="relative h-96 md:h-[500px] w-full">
               <Image
-                src={selectedProject.images[currentIndex]}
+                src={getImageSrc(selectedProject, currentIndex)}
                 alt={`${selectedProject.title} - screenshot ${currentIndex + 1}`}
                 fill
+                sizes="(max-width: 768px) 100vw, 80vw"
                 className="object-contain"
+                quality={90}
+                onError={() =>
+                  handleImageError(selectedProject.id, currentIndex)
+                }
+                unoptimized={
+                  imageErrors[`${selectedProject.id}-${currentIndex}`] === true
+                }
               />
             </div>
 
-            {/* Navigation arrows (visible only if more than one image) */}
+            {/* Navigation arrows */}
             {selectedProject.images.length > 1 && (
               <>
                 <button
                   onClick={prevImage}
                   className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition"
+                  aria-label="Previous image"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -223,6 +265,7 @@ export default function WebDesignPage() {
                 <button
                   onClick={nextImage}
                   className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-75 transition"
+                  aria-label="Next image"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -242,10 +285,11 @@ export default function WebDesignPage() {
               </>
             )}
 
-            {/* Image counter and title */}
+            {/* Image counter */}
             <div className="p-4 bg-white dark:bg-gray-800 text-center">
               <p className="text-sm text-gray-600 dark:text-gray-300">
-                {selectedProject.title} – {currentIndex + 1} / {selectedProject.images.length}
+                {selectedProject.title} – {currentIndex + 1} /{" "}
+                {selectedProject.images.length}
               </p>
             </div>
           </div>
