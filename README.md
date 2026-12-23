@@ -15,15 +15,6 @@ The classic site has these sections: About, Design (brand system, social posts, 
 
 Next.js 16 (app router) · React 19 · React Three Fiber + drei · Tailwind CSS v4 · Framer Motion · MongoDB (blog + guestbook)
 
-## Performance notes
-
-- The 3D chunk is code-split and downloads while the boot screen plays.
-- Models are meshopt-compressed with WebP textures (~1.6 MB total), and Lambert materials replace PBR.
-- The canvas renders at about 0.6× DPR and is upscaled pixelated, which gives the PSX look cheaply.
-- Rendering is on demand and pauses when the canvas is off-screen.
-- Sound is synthesized with WebAudio, so the site ships no audio files.
-- `?skip` jumps straight to the portfolio, and `?explore` jumps to the wall.
-
 ## Easter eggs
 
 - Press `L` to flicker the lights.
@@ -31,13 +22,3 @@ Next.js 16 (app router) · React 19 · React Three Fiber + drei · Tailwind CSS 
 - Open the console.
 - Hover the shelf products during the walk.
 - Your basket fills as you inspect the wall.
-
-## Env
-
-```
-MONGODB_URI=...   # required by the blog routes at build time; the guestbook falls back to localStorage without it
-```
-
-## Credits
-
-The 3D models are CC-BY 4.0 (modified). The authors are listed in the site footer and in `src/lib/content.js`.
