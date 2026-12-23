@@ -364,7 +364,7 @@ function LaptopPanel() {
 
 // ---- Controller: games & playful web apps --------------------------------
 function ControllerPanel() {
-  const ids = ["levelwithme", "hypewall", "raazdan"];
+  const ids = ["levelwithme", "buildyournumber", "raazdan"];
   const [cur, setCur] = useState(ids[0]);
   const p = PROJECTS.find((x) => x.id === cur);
   return (

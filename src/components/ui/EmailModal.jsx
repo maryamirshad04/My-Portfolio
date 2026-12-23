@@ -69,16 +69,16 @@ export default function EmailModal() {
             animate={{ scaleY: 1, opacity: 1 }}
             exit={{ scaleY: 0.02, opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
-            className="vn-frame w-[min(560px,100%)] p-5 sm:p-6"
+            className="vn-frame box-border w-[min(560px,calc(100vw-28px))] max-h-[calc(100dvh-28px)] overflow-y-auto p-4 sm:p-6"
             role="dialog"
             aria-label="Send Maryam an email"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="eyebrow">new message · to {PROFILE.email}</p>
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="eyebrow break-all">new message · to {PROFILE.email}</p>
                 <h2 className="f-display text-3xl mt-1">Write to Maryam</h2>
               </div>
-              <button type="button" onClick={() => setOpen(false)} className="f-pixel text-[10px] border border-[var(--line)] px-2 py-1.5 hover:text-[var(--phosphor)]">
+              <button type="button" onClick={() => setOpen(false)} className="shrink-0 f-pixel text-[10px] border border-[var(--line)] px-2 py-1.5 hover:text-[var(--phosphor)]">
                 ESC ✕
               </button>
             </div>

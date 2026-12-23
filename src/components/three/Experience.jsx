@@ -115,8 +115,12 @@ export default function Experience() {
   }, []);
   useEffect(() => store.set({ lowPower }), [lowPower]);
 
-  // Render at a fraction of native resolution and upscale crisp: a PSX look that is also fast.
-  const dpr = lowPower ? 0.5 : 0.62;
+  // Near-native resolution, scaled to the screen's pixel density. Capped so
+  // phones (often 3x screens) stay smooth; the store only redraws on change.
+  const dpr = useMemo(() => {
+    const native = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1;
+    return lowPower ? Math.min(1.35, Math.max(0.9, native * 0.6)) : Math.min(1.6, Math.max(1, native * 0.9));
+  }, [lowPower]);
 
   return (
     <div ref={wrap} className="absolute inset-0 pixel-canvas">
@@ -124,7 +128,7 @@ export default function Experience() {
         frameloop="demand"
         dpr={dpr}
         flat
-        gl={{ antialias: false, powerPreference: "high-performance", stencil: false }}
+        gl={{ antialias: !lowPower, powerPreference: "high-performance", stencil: false }}
         camera={{ fov: 50, near: 0.05, far: 60, position: [0, 1.55, 13] }}
         onCreated={(state) => {
           state.gl.outputColorSpace = THREE.SRGBColorSpace;

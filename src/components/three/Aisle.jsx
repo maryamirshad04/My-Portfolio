@@ -13,7 +13,7 @@ export function tex(canvas, repeat = [1, 1]) {
   t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.repeat.set(...repeat);
-  t.anisotropy = 4;
+  t.anisotropy = 8;
   return t;
 }
 

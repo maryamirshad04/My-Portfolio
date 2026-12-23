@@ -158,6 +158,21 @@ export const PROJECTS = [
     poster: { bg: "#120b26", ink: "#7dfcff", accent: "#ffe66b", motif: "pixels", line: "PLAYER 2 READY", tagline: "Your memories, as a level." },
   },
   {
+    id: "buildyournumber",
+    title: "BuildYourNumber",
+    kicker: "Maths game for little kids",
+    summary:
+      "A birthday present for my nephew: a counting and adding game where 3D block characters from 1 to 10 join together to make new numbers. Big buttons, a narrator voice and nothing to lose, so a small child can play alone.",
+    role: "Game design, 3D characters, frontend",
+    tags: ["Expo", "React Native Web", "TypeScript", "three.js"],
+    category: ["software", "game", "ui"],
+    repo: "https://github.com/maryamirshad04/BuildYourNumber",
+    live: "https://buildyournumber-game.vercel.app/",
+    pages: [],
+    highlights: ["10 hand-designed 3D characters", "Narrated, no reading needed", "Say the answer out loud"],
+    poster: { bg: "#13234a", ink: "#ffd84a", accent: "#ffffff", motif: "pixels", line: "COUNT WITH ME", tagline: "Join two numbers, make a new one." },
+  },
+  {
     id: "sickleaf",
     title: "SickLeaf",
     kicker: "Plant health from a photo",
@@ -295,7 +310,7 @@ export const PROJECTS = [
 ];
 
 // Ordered "best work" list for the GitHub kitten.
-export const BEST_WORK = ["envguard", "hypewall", "raazdan", "levelwithme", "eventease", "clearway", "explorepakistan", "avwm", "peaksaver", "cookiewise", "mentalhealth", "sickleaf", "petadoption"];
+export const BEST_WORK = ["envguard", "hypewall", "raazdan", "levelwithme", "buildyournumber", "eventease", "clearway", "explorepakistan", "avwm", "peaksaver", "cookiewise", "mentalhealth", "sickleaf", "petadoption"];
 
 // Trained-model projects for the cactus ("model nursery").
 export const MODEL_WORK = ["sickleaf", "cookiewise", "mentalhealth", "clearway", "medpredict"];

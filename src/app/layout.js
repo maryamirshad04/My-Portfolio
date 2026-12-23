@@ -18,10 +18,10 @@ export const metadata = {
   openGraph: {
     title: "Maryam Irshad · A Day in My World",
     description: "An interactive 3D portfolio: designer, illustrator and developer.",
-    images: ["/Untitled.png"],
     url: SITE,
     type: "website",
   },
+  twitter: { card: "summary_large_image", title: "Maryam Irshad · A Day in My World", description: "An interactive 3D portfolio: designer, illustrator and developer." },
 };
 
 export const viewport = { themeColor: "#0a0d0b" };
@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
     name: "Maryam Irshad",
     jobTitle: "Designer, Illustrator & Software Engineer",
     url: SITE,
-    image: `${SITE}/Untitled.png`,
+    image: `${SITE}/opengraph-image.png`,
     sameAs: ["https://www.linkedin.com/in/maryam-irshad-a72333374/", "https://github.com/maryamirshad04"],
   };
 

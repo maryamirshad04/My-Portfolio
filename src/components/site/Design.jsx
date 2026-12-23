@@ -388,7 +388,7 @@ function Deck() {
                     <div className="grid grid-cols-2 gap-[1.6cqw] mt-auto">
                       {[
                         [INSTAGRAM.stats[0].value, "views on one animated reel"],
-                        ["13", "projects shipped or co-built"],
+                        ["14", "projects shipped or co-built"],
                         ["5", "ML models trained"],
                         ["2", "internships: product + design"],
                       ].map(([v, l]) => (

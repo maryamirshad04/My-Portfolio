@@ -94,7 +94,10 @@ function ExploreHint() {
     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }} className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
       <div className="vn-frame px-5 py-3 text-center">
         <p className="f-display text-xl text-[#f6e9ef]">“Everything here is clickable. Start with the mirror.”</p>
-        <p className="f-pixel text-[8px] text-[var(--blush)] mt-1">HOVER TO INSPECT · CLICK TO OPEN · DOOR = FULL PORTFOLIO</p>
+        <p className="f-pixel text-[8px] text-[var(--blush)] mt-1">
+          <span className="[@media(pointer:coarse)]:hidden">HOVER TO INSPECT · CLICK TO OPEN · DOOR = FULL PORTFOLIO</span>
+          <span className="hidden [@media(pointer:coarse)]:inline">SWIPE ← → TO LOOK AROUND · TAP TO OPEN</span>
+        </p>
       </div>
     </motion.div>
   );
