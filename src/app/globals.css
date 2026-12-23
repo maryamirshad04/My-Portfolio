@@ -43,6 +43,10 @@
   --font-sans: var(--font-sans);
 }
 
+html,
+body {
+  overflow-x: clip; /* nothing may widen the page sideways on phones */
+}
 html {
   scroll-behavior: smooth;
   background: var(--bg);

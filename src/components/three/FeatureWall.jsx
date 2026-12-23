@@ -257,7 +257,10 @@ function Shelf() {
         <Model url={M.laptop} size={0.46} axis="x" rotation-y={0} />
       </Hotspot>
       <Hotspot id="sketchbook" position={[sx + 0.14, low, sz + 0.02]} onSelect={() => openPanel("sketchbook")}>
-        <Model url={M.sketchbook} size={0.36} axis="x" rotation-y={0.25} />
+        {/* stood up on its edge, cover facing out, leaning back against the wall */}
+        <group position={[0, 0.135, -0.03]} rotation-x={-Math.PI / 2 + 0.16} rotation-z={0.04}>
+          <Model url={M.sketchbook} size={0.4} axis="x" position={[0, -0.02, 0]} />
+        </group>
       </Hotspot>
       <Hotspot
         id="caffeine"

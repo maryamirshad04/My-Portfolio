@@ -18,7 +18,7 @@ const FILTERS = [
 
 function Featured({ p, flip }) {
   return (
-    <motion.article {...reveal} className={`grid gap-6 lg:gap-10 items-start ${flip ? "lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)]"}`}>
+    <motion.article {...reveal} className={`grid grid-cols-[minmax(0,1fr)] gap-6 lg:gap-10 items-start ${flip ? "lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)]"}`}>
       <div className={`${flip ? "lg:order-2" : ""}`}>
         <div className="flex gap-4 items-start">
           <Poster project={p} className="w-24 sm:w-28 shrink-0 shadow-xl rotate-[-2deg]" width={300} />

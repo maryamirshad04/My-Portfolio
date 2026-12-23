@@ -10,7 +10,7 @@ const SITE = "https://my-portfolio-lilac-six-70.vercel.app";
 
 export const metadata = {
   metadataBase: new URL(SITE),
-  title: "Maryam Irshad · Designer, Illustrator & Developer",
+  title: "Maryam's Corner",
   description:
     "Walk into Maryam's Corner: an interactive retro grocery store holding Maryam Irshad's brand design, illustration, motion and web projects.",
   keywords: ["Maryam Irshad", "graphic designer", "illustrator", "brand design", "design system", "UI designer", "creative developer", "portfolio"],

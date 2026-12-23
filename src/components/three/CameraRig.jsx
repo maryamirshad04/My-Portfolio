@@ -48,7 +48,7 @@ export default function CameraRig() {
       drag.current = { x: t.clientX, y: t.clientY };
       const s = store.get();
       if (s.phase === "walk") push.current += Math.max(0, -dy) * 0.002;
-      else if (s.phase === "explore" && !s.panel) pan.current = Math.max(-1, Math.min(1, pan.current - dx * 0.004));
+      else if (s.phase === "explore" && !s.panel) pan.current = Math.max(-1, Math.min(1, pan.current - dx * 0.005));
     };
     const onTouchEnd = () => (drag.current = null);
     window.addEventListener("wheel", onWheel, { passive: true });
@@ -106,9 +106,12 @@ export default function CameraRig() {
           goalLook.y -= 0.25;
         }
       } else {
-        // explore: gentle parallax; on narrow screens, step back and allow swiping
-        const back = aspect < 1.2 ? Math.min(3.2, (1.25 - aspect) * 4.2) : 0;
-        const px = aspect < 1.2 ? pan.current * 2.6 : pointer.current.x * 0.35;
+        // explore: gentle parallax. On narrow screens, step back (but stay in
+        // front of the aisle, z < AISLE.end) and swipe along the whole wall,
+        // from the door on the left to the shelf on the right.
+        const narrow = aspect < 1.2;
+        const back = narrow ? Math.min(1.45, (1.25 - aspect) * 4.2) : 0;
+        const px = narrow ? pan.current * (pan.current < 0 ? 2.75 : 2.65) : pointer.current.x * 0.35;
         goalPos.set(REST.pos[0] + px, REST.pos[1] - pointer.current.y * 0.12 + back * 0.08, REST.pos[2] + back);
         goalLook.set(REST.target[0] + px * 1.05, REST.target[1] - pointer.current.y * 0.2, REST.target[2]);
       }

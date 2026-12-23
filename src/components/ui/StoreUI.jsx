@@ -188,12 +188,12 @@ function HUD() {
         <span className="f-pixel text-[10px] phosphor-text hidden sm:inline">MARYAM&apos;S CORNER</span>
         <span className="f-mono text-[11px] text-[var(--mute)] hidden md:inline">· aisle {phase === "walk" ? "04" : "end"}</span>
       </div>
-      <div className="pointer-events-auto flex items-center gap-2">
+      <div className="pointer-events-auto flex flex-wrap justify-end items-center gap-1.5 sm:gap-2 max-w-full">
         <button onClick={toggleSound} className="hud-btn" aria-label="Toggle sound" title="Sound">
           {sound ? "♪ ON" : "♪ OFF"}
         </button>
         <button onClick={() => (sfx.blip(), store.set({ night: !night }))} className="hud-btn" aria-label="Toggle day and night" title="Day / night">
-          {night ? "☾ NIGHT" : "☀ DAY"}
+          {night ? "☾" : "☀"}<span className="hidden sm:inline">{night ? " NIGHT" : " DAY"}</span>
         </button>
         <button
           className="hud-btn"
@@ -205,11 +205,11 @@ function HUD() {
         </button>
         {phase === "walk" && (
           <button className="hud-btn" onClick={() => store.set({ progress: 0.995 })}>
-            SKIP WALK
+            SKIP<span className="hidden sm:inline"> WALK</span>
           </button>
         )}
         <button className="hud-btn !border-[var(--phosphor)] !text-[var(--phosphor)]" onClick={() => enterSite("#about")}>
-          PORTFOLIO ↓
+          <span className="hidden sm:inline">PORTFOLIO</span><span className="sm:hidden">SITE</span> ↓
         </button>
       </div>
       <style jsx>{`
